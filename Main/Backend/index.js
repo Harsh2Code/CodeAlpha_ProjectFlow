@@ -70,10 +70,9 @@ app.get('/api/health', async (req, res) => {
   });
 });
 
-app.get('*', (req, res) => {
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, '../Frontend/dist', 'index.html'));
 });
-
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
