@@ -19,5 +19,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongodb": "^6.18.0",
     "mongoose": "^8.17.0"
-  }
+  },
+  "devDependencies": {},
+  "keywords": []
 }

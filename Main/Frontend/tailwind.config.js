@@ -60,4 +60,7 @@ export default {
     require("daisyui"),
       require("tailwindcss-animate")
 ],
+daisyui: {
+    base: false,
+  },
 }

@@ -61,7 +61,7 @@ exports.getTeams = async (req, res) => {
   try {
     const chiefId = req.user.id;
     console.log('Fetching teams for chiefId:', chiefId);
-    const teams = await Team.find({ chief: chiefId })
+    const teams = await Team.find({ $or: [{ chief: chiefId }, { leader: chiefId }] })
       .populate('members', 'username email role')
       .populate('chief', 'username email')
       .select('name description members chief');

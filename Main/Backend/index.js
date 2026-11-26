@@ -1,8 +1,12 @@
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 require('dotenv').config({ path: './.env.local' });
+const path = require('path');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const config = require('./config/config');
+const config = require('./config/config');  
 
 // Explicitly require all models to ensure they are registered with Mongoose
 require('./Models/Users');
@@ -46,6 +50,7 @@ const adminRoutes = require('./routers/Admin/index.js');
 const memberRoutes = require('./routers/Member/index.js');
 const notificationRoutes = require('./routers/notificationRoutes');
 
+app.use(express.static(path.join(__dirname, '../Frontend/dist')));
 app.use('/api/auth', authRoutes);
 app.use('/api/chief', chiefRoutes);
 app.use('/api/admin', adminRoutes);
@@ -65,6 +70,10 @@ app.get('/api/health', async (req, res) => {
   });
 });
 
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../Frontend/dist', 'index.html'));
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
@@ -73,6 +82,7 @@ app.use((err, req, res, next) => {
     error: process.env.NODE_ENV === 'development' ? err : {},
   });
 });
+
 
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);

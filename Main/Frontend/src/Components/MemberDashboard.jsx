@@ -231,7 +231,7 @@ function MemberDashboard() {
                 </div>
             </div>
 
-            <div className="my-8">
+            {/* <div className="my-8">
                 <h2 className="text-xl font-semibold text-white mb-6">My Projects</h2>
                 {projects.length === 0 ? (
                     <div className="text-center text-gray-500 bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-700 min-h-[10rem] flex items-center justify-center">
@@ -256,10 +256,10 @@ function MemberDashboard() {
                         ))}
                     </ul>
                 )}
-            </div>
+            </div> */}
 
             {/* New section for Tasks created by Chief */}
-            <div className="my-8">
+            {/* <div className="my-8">
                 <h2 className="text-xl font-semibold text-white mb-6">Tasks from Chief</h2>
                 {(chiefTasks && chiefTasks.length === 0) ? (
                     <div className="text-center text-gray-500 bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-700 min-h-[10rem] flex items-center justify-center">
@@ -285,7 +285,7 @@ function MemberDashboard() {
                         ))}
                     </ul>
                 )}
-            </div>
+            </div> */}
 
             {chiefActivity && chiefActivity.projects && chiefActivity.tasks && (
                 <div className="my-8">
